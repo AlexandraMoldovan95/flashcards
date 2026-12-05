@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flashcards — Spaced Repetition</title>
-<meta name="description" content="A no-build flashcards app with a real SM-2 scheduler and optional AI card generation. Try it in your browser.">
+<meta name="description" content="A flashcards app that brings each card back just before you'd forget it (a simplified SM-2 schedule), with optional AI card generation. Try it in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flashcards">
 <meta property="og:url" content="https://flashcards-bedce5.netlify.app/">
 <meta property="og:title" content="Flashcards — Spaced Repetition">
-<meta property="og:description" content="A no-build flashcards app with a real SM-2 scheduler and optional AI card generation. Try it in your browser.">
+<meta property="og:description" content="A flashcards app that brings each card back just before you'd forget it (a simplified SM-2 schedule), with optional AI card generation. Try it in your browser.">
 <meta property="og:image" content="https://flashcards-bedce5.netlify.app/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Flashcards — Spaced Repetition">
-<meta name="twitter:description" content="A no-build flashcards app with a real SM-2 scheduler and optional AI card generation. Try it in your browser.">
+<meta name="twitter:description" content="A flashcards app that brings each card back just before you'd forget it (a simplified SM-2 schedule), with optional AI card generation. Try it in your browser.">
 <meta name="twitter:image" content="https://flashcards-bedce5.netlify.app/og-cover.jpg">
 
 <link rel="stylesheet" href="styles.css">
@@ -138,11 +138,11 @@
 
     <section id="ai-tab" class="tab-panel">
       <div class="ai-section">
-        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="3.2"/><path d="M10.3 12.7L18 5M18 5h-4M18 5v4"/></svg> API Key (BYOK)</h2>
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="3.2"/><path d="M10.3 12.7L18 5M18 5h-4M18 5v4"/></svg> Your API key</h2>
         <p class="ai-section-hint">
-          Only <strong>Anthropic (Claude)</strong> is supported right now — it's the only provider with proven support
-          for direct browser calls (no backend) and native PDF reading, with no parsing library. The key is saved
-          only in LocalStorage, on this computer/browser — it is never included in the JSON export.
+          You use your own Anthropic key, and Anthropic bills you for what you use. Only
+          <strong>Anthropic (Claude)</strong> works for now: it can be called straight from the browser and can read
+          PDFs on its own. Your key is saved only in this browser, and it is never included when you export your cards.
         </p>
         <div class="api-key-input-row">
           <input type="password" id="anthropic-key-input" placeholder="sk-ant-...">
@@ -155,18 +155,16 @@
       <div class="ai-section">
         <h2><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.6 4.8L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.2L12 3z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg> Generate cards from a document</h2>
         <p class="ai-section-hint">
-          Drop a file (.pdf, .txt or .md) or paste text directly. The model used is fixed to
-          <strong>Claude Sonnet 5</strong> (Anthropic) — it can't be changed from the interface. Claude will generate
-          Question/Answer pairs spread across the content, which you confirm before they're added to your collection.
-          Every generated card automatically gets the <strong>ai-generated</strong> tag, so you can find them easily
-          later (search) — in addition to the category/tags you choose below.
+          Drop a file (.pdf, .txt or .md) or paste text. <strong>Claude Sonnet 5</strong> writes question and answer
+          pairs from all of it, and you check them before they're added. Generated cards get an
+          <strong>ai-generated</strong> tag, so you can find them later, along with the category and tags you choose below.
         </p>
 
         <button type="button" class="toolbar-btn ai-demo-btn" id="try-ai-demo-btn">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.6 4.8L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.2L12 3z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg>
           Try the demo (no API key needed)
         </button>
-        <p class="ai-section-hint ai-demo-hint">Loads a short sample document and generates cards from it instantly — no key, no real model call, so you can see how the feature works.</p>
+        <p class="ai-section-hint ai-demo-hint">Loads a short sample document and makes cards from it instantly, without a key or a real AI call, so you can see how it works.</p>
 
         <form id="ai-generate-form" class="ai-form">
           <div>
@@ -224,7 +222,10 @@
     </section>
   </div>
 
-  <footer class="site-footer">Flashcards · MIT license</footer>
+  <footer class="site-footer">
+    Flashcards · MIT license<br>
+    Built by Alexandra Moldovan with Claude Cowork and Claude Code · <a href="https://alexandra-moldovan.netlify.app/projects/flashcards.html">Case study</a>
+  </footer>
 
   <button type="button" class="to-top" id="to-top-btn" aria-label="Back to top" title="Back to top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>

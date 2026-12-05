@@ -923,7 +923,7 @@
   // for a live result.
   const DEMO_DOC_TEXT = `Manual QA Testing: Core Concepts
 
-Quality assurance (QA) testing checks that software behaves the way it's supposed to before it reaches real users. A tester's job isn't just clicking around - it's comparing actual behavior against expected behavior, and writing down exactly what happened when they don't match.
+Quality assurance (QA) testing checks that software behaves the way it's supposed to before it reaches real users. A tester compares what the software actually does with what it should do, and writes down exactly what happened when the two don't match.
 
 A test case is the basic unit of manual testing. It names a precondition (what state the app must be in before starting), the exact steps to follow, and the expected result. A good test case is specific enough that two different testers running it would reach the same pass/fail verdict.
 
@@ -931,7 +931,7 @@ Smoke testing is a quick pass over the most critical paths of an application - l
 
 A bug report needs four things to be useful to a developer: the steps to reproduce it, what actually happened, what was expected to happen instead, and the environment it was found in (browser, OS, app version). Severity describes how bad the bug is on its own - does it crash the app, or just look slightly off? Priority describes how soon it needs fixing, which depends on severity but also on things like how many users are affected and whether a release is close. A low-severity bug can still be high-priority - for example a typo in a company's name on the homepage right before a product launch.
 
-Acceptance criteria are the conditions a feature must satisfy to be considered "done." Testing against acceptance criteria is how a tester checks that what was built actually matches what was asked for, not just that it doesn't crash.`;
+Acceptance criteria are the conditions a feature must satisfy to be considered "done." Testing against acceptance criteria is how a tester checks that what was built matches what was asked for. A feature can work without crashing and still fail them.`;
 
   const DEMO_CARD_PAIRS = [
     { question: "What is the basic unit of manual testing, and what three things does it name?", answer: "A test case - it names a precondition, the exact steps to follow, and the expected result." },
@@ -942,7 +942,7 @@ Acceptance criteria are the conditions a feature must satisfy to be considered "
     { question: "What four things does a useful bug report need?", answer: "Steps to reproduce it, what actually happened, what was expected to happen instead, and the environment it was found in (browser, OS, app version)." },
     { question: "What's the difference between severity and priority?", answer: "Severity describes how bad the bug is on its own (e.g. does it crash the app); priority describes how soon it needs fixing, which depends on severity plus factors like how many users are affected." },
     { question: "Give the text's example of a low-severity bug that's still high-priority.", answer: "A typo in a company's name on the homepage right before a product launch." },
-    { question: "What are acceptance criteria used for?", answer: "The conditions a feature must satisfy to be considered “done” - testing against them checks that what was built actually matches what was asked for, not just that it doesn't crash." },
+    { question: "What are acceptance criteria used for?", answer: "The conditions a feature must meet to be considered “done”. Testing against them checks that what was built matches what was asked for." },
   ];
 
   const anthropicKeyInputEl = document.getElementById("anthropic-key-input");
@@ -1155,7 +1155,7 @@ Respond STRICTLY with a valid JSON array, with no explanatory text before or aft
     const file = state.aiSelectedFile;
 
     if (!file && !pastedText) {
-      showAiError("Attach a file or paste some text — I need a source to work from.");
+      showAiError("Attach a file or paste some text first.");
       return;
     }
 

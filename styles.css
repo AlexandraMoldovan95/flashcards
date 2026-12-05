@@ -176,6 +176,8 @@
     color: var(--color-text-muted);
     border-top: 1px solid var(--color-border);
   }
+  /* Second line: who built it, with a link to the case study. */
+  .site-footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
   /* "Back to top": a round button in the bottom-right corner, by the scrollbar, 100px up so
      Netlify's badge (up to 92px tall, bottom right) never covers it. app.js shows it only on a
