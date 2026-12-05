@@ -279,6 +279,8 @@
   function renderDueCounter() {
     const dueCount = getDueCards(state.cards).length;
     dueCounterEl.textContent = `${dueCount} card${dueCount === 1 ? "" : "s"} due today`;
+    const miniDue = document.getElementById("mini-due");
+    if (miniDue) miniDue.textContent = dueShortLabel(dueCount);
   }
 
   // Current date, shown in the header (top-right corner) — computed once
@@ -1363,4 +1365,29 @@ Respond STRICTLY with a valid JSON array, with no explanatory text before or aft
       if (first) first.focus({ preventScroll: true });
     });
     update();
+  })();
+
+  // ---------- The slim bar at the top ----------
+  // The tabs stick near the top while scrolling (styles.css). Once the header has gone up behind
+  // them, the slim bar slides in above the tabs, behind the coins and the theme button, with the
+  // title and today's count; scrolling back up to the header hides it again. The bar is outside the
+  // page flow, so showing it never moves the cards.
+  (function setUpMiniBar() {
+    const bar = document.getElementById("mini-bar");
+    const header = document.querySelector(".app-header");
+    if (!bar || !header || !("IntersectionObserver" in window)) return;
+    const barHeight = () => bar.getBoundingClientRect().height;
+    let observer = null;
+    const watch = () => {
+      if (observer) observer.disconnect();
+      // the header counts as gone once nothing of it shows below the bar's height
+      observer = new IntersectionObserver(([entry]) => {
+        const gone = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        bar.classList.toggle("is-shown", gone);
+        document.body.classList.toggle("mini-bar-shown", gone);
+      }, { rootMargin: `-${Math.round(barHeight())}px 0px 0px 0px` });
+      observer.observe(header);
+    };
+    watch();
+    window.addEventListener("resize", watch);
   })();

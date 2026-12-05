@@ -288,6 +288,13 @@
     return pageHeight >= viewportHeight * 2 && scrollY >= viewportHeight / 2;
   }
 
+  // Today's count in the slim bar that stays at the top while scrolling: short, so it fits between
+  // the coins and the theme button on a 320px phone ("8 due"; the header says "8 cards due today").
+  function dueShortLabel(dueCount) {
+    const n = Number.isFinite(dueCount) && dueCount > 0 ? Math.floor(dueCount) : 0;
+    return `${n} due`;
+  }
+
 // In Node (the tests) `module` exists and the functions are exported; in the browser it doesn't,
 // so this is skipped and the functions above stay plain globals for app.js.
 if (typeof module !== "undefined" && module.exports) {
@@ -295,6 +302,6 @@ if (typeof module !== "undefined" && module.exports) {
     CATEGORY_PALETTE_KEYS, getCategoryColorKey, buildHintForLevel, normalizeCard,
     formatDate, getTodayString, generateId, escapeHtml, parseTagsInput, normalizeAnswerForCompare,
     evaluateCard, getDueCards, getCategories, computeCategoryStats, extractQuestionAnswerPairs,
-    aiStopProblem, shouldShowToTop,
+    aiStopProblem, shouldShowToTop, dueShortLabel,
   };
 }

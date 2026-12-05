@@ -25,6 +25,13 @@
 </head>
 <body>
   <div class="app-container">
+    <!-- A slim bar that slides in once the header has scrolled away (app.js), behind the coins and the
+         theme button; the tabs stick just below it, so the title, today's count and the tabs stay in
+         view. It repeats what the header says, so screen readers skip it. -->
+    <div class="mini-bar" id="mini-bar" aria-hidden="true">
+      <span class="mini-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5c2.2-1 4.8-1 7 0v13c-2.2-1-4.8-1-7 0v-13z"/><path d="M20 5.5c-2.2-1-4.8-1-7 0v13c2.2-1 4.8-1 7 0v-13z"/></svg> Flashcards</span>
+      <span class="mini-due" id="mini-due"></span>
+    </div>
     <header class="app-header">
       <a class="portfolio-link" href="https://alexandra-moldovan.netlify.app/#portfolio"><span aria-hidden="true">←</span> Portfolio</a>
       <div class="coins-hud" id="coins-hud" aria-label="Coins earned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/></svg> <span id="coins-balance">0</span></div>

@@ -177,6 +177,15 @@ test("back to top: hidden on a page shorter than two screens (few cards), howeve
   assert.equal(L.shouldShowToTop(899, 900, 1799), false);
 });
 
+test("the slim top bar's count is short: '8 due', never negative or fractional", () => {
+  assert.equal(L.dueShortLabel(8), "8 due");
+  assert.equal(L.dueShortLabel(1), "1 due");
+  assert.equal(L.dueShortLabel(0), "0 due");
+  assert.equal(L.dueShortLabel(-3), "0 due");
+  assert.equal(L.dueShortLabel(2.7), "2 due");
+  assert.equal(L.dueShortLabel(undefined), "0 due");
+});
+
 test("back to top: on a long page (many cards), only after half a screen of scrolling", () => {
   assert.equal(L.shouldShowToTop(0, 900, 5000), false);
   assert.equal(L.shouldShowToTop(449, 900, 5000), false);

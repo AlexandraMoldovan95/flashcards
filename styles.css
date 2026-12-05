@@ -220,7 +220,7 @@
 
   .app-header {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 12px;   /* + the tabs' own 8px top padding = the 20px it always had */
   }
 
   /* Way back to the author's portfolio: small, centered above the title, between the
@@ -316,10 +316,53 @@
     box-shadow: var(--shadow-sm);
   }
 
+  /* The tabs stay in view while scrolling, just below the slim bar (76px, see .mini-bar). Their
+     strip has the page's colour, so the cards scrolling under it don't show through. */
   .tab-nav {
     display: flex;
     gap: 8px;
-    margin-bottom: 20px;
+    position: sticky;
+    top: 76px;
+    z-index: 2;
+    padding: 8px 0;
+    margin-bottom: 12px;
+    background: var(--color-bg);
+  }
+
+  /* The slim bar that slides in once the header has scrolled away (app.js, setUpMiniBar): the
+     title and today's count, centred, with room at the sides for the coins and the theme button,
+     which are fixed in the window corners (z-index 3) and so sit on top of it. */
+  .mini-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 84px;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  .mini-bar.is-shown { transform: none; visibility: visible; }
+  .mini-title { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--color-text); white-space: nowrap; }
+  .mini-title svg { width: 18px; height: 18px; color: var(--color-primary); flex-shrink: 0; }
+  .mini-due { font-size: 0.8rem; font-weight: 600; white-space: nowrap; background: var(--cat-corai-soft); color: var(--color-text); padding: 3px 10px; border-radius: 999px; }
+  /* the date sits in the window corner under the theme button: hidden while the bar covers that spot */
+  body.mini-bar-shown .current-date { visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .mini-bar { transition: none; } }
+  /* A 320px phone: the title and the count only just fit between the corner controls */
+  @media (max-width: 360px) {
+    .mini-bar { gap: 6px; }
+    .mini-title { font-size: 1rem; }
+    .mini-title svg { display: none; }
+    .mini-due { padding: 3px 8px; }
   }
 
   .tab-btn {
