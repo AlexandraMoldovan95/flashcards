@@ -15,3 +15,8 @@ Thumbs.db
 
 # Local Netlify folder
 .netlify
+
+# Local secrets (API keys, tokens): never committed
+.env
+.env.*
+!.env.example
